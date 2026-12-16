@@ -40,7 +40,6 @@ body {
   color: var(--tinta-suave);
 }
 
-/* Níveis */
 .niveis {
   display: grid;
   grid-auto-flow: column;
@@ -76,7 +75,6 @@ body {
 
 .nivel.concluido small::before { content: "✓ "; }
 
-/* Placar */
 .placar {
   display: flex;
   flex-wrap: wrap;
@@ -108,7 +106,6 @@ body {
 
 .placar strong.alerta { color: var(--erro); }
 
-/* Tabuleiro */
 .tabuleiro {
   display: grid;
   grid-template-columns: repeat(var(--colunas), minmax(0, 1fr));
@@ -122,7 +119,6 @@ body {
 .tabuleiro[data-nivel="dificil"] { --colunas: 6; }
 .tabuleiro[data-nivel="extremo"] { --colunas: 8; }
 
-/* Carta */
 .carta {
   position: relative;
   aspect-ratio: 3 / 4;
@@ -155,7 +151,6 @@ body {
   transition: transform 0.45s;
 }
 
-/* Verso: placa de circuito */
 .verso {
   background:
     radial-gradient(circle at 18% 22%, var(--ouro) 0 3px, transparent 4px),
@@ -174,7 +169,6 @@ body {
   background: var(--placa-escura);
 }
 
-/* Frente */
 .frente {
   background: var(--branco);
   border: 2px solid var(--tinta);
@@ -201,7 +195,6 @@ body {
   border-color: var(--acerto);
 }
 
-/* Vitória */
 .vitoria {
   position: fixed;
   inset: 0;
@@ -234,7 +227,6 @@ body {
 
 .reiniciar.secundario:hover { background: var(--acerto-fundo); }
 
-/* Telas pequenas */
 @media (max-width: 560px) {
   .tabuleiro[data-nivel="dificil"] { --colunas: 4; }
   .tabuleiro[data-nivel="extremo"] { --colunas: 6; }
