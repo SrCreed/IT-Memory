@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Memory TI</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="topo">
+      <h1>Memory TI</h1>
+      <p>Vire duas cartas por vez e encontre todos os pares.</p>
+    </header>
+
+    <nav class="niveis" aria-label="Nível de dificuldade">
+      <button type="button" class="nivel" data-nivel="facil">Suporte de TI<small>Fácil · 8 peças</small></button>
+      <button type="button" class="nivel" data-nivel="medio">Programador<small>Médio · 16 peças</small></button>
+      <button type="button" class="nivel" data-nivel="dificil">Engenheiro de Dados<small>Difícil · 24 peças</small></button>
+      <button type="button" class="nivel" data-nivel="extremo">Arquiteto de Sistemas<small>Extremo · 48 peças</small></button>
+    </nav>
+
+    <section class="placar" aria-label="Placar">
+      <div>Tentativas restantes <strong id="tentativas">10</strong></div>
+      <div>Tempo <strong id="tempo">0:00</strong></div>
+      <div>Pares <strong id="pares">0/4</strong></div>
+      <button type="button" id="reiniciar" class="reiniciar">Reiniciar</button>
+    </section>
+
+    <section id="tabuleiro" class="tabuleiro" aria-label="Tabuleiro"></section>
+  </main>
+
+  <div id="vitoria" class="vitoria" role="dialog" aria-modal="true" aria-labelledby="vitoria-titulo" hidden>
+    <div class="vitoria-caixa">
+      <h2 id="vitoria-titulo">Você encontrou todos os pares!</h2>
+      <p id="vitoria-texto"></p>
+      <div class="vitoria-acoes">
+        <button type="button" id="proxima-dificuldade" class="reiniciar">Próxima dificuldade</button>
+        <button type="button" id="jogar-de-novo" class="reiniciar">Jogar de novo</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="derrota" class="vitoria" role="dialog" aria-modal="true" aria-labelledby="derrota-titulo" hidden>
+    <div class="vitoria-caixa">
+      <h2 id="derrota-titulo">Fim de jogo</h2>
+      <p id="derrota-texto"></p>
+      <button type="button" id="tentar-de-novo" class="reiniciar">Tentar de novo</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
