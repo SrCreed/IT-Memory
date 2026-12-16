@@ -1,12 +1,10 @@
 (() => {
 "use strict";
 
-// ===== Dados dos níveis =====
-// Cada item vira um PAR de cartas. Para trocar o emoji por imagem, é só adaptar criarCarta().
 const NIVEIS = {
   facil: {
     nome: "Suporte de TI",
-    fator: 2.5, // erros permitidos = número de pares x fator
+    fator: 2.5,
     cartas: [
       { nome: "Impressora", icone: "🖨️" },
       { nome: "Mouse", icone: "🖱️" },
@@ -48,16 +46,14 @@ const NIVEIS = {
   },
 };
 
-// Modo extremo: junta as peças dos três níveis (24 pares) com o limite mais rigoroso
 NIVEIS.extremo = {
   nome: "Arquiteto de Sistemas",
   fator: 1.75,
   cartas: [...NIVEIS.facil.cartas, ...NIVEIS.medio.cartas, ...NIVEIS.dificil.cartas],
 };
 
-// ===== Progresso =====
 const ORDEM = ["facil", "medio", "dificil", "extremo"];
-const LIBERAR_TUDO = false; // coloque true para testar o modo extremo sem vencer os outros níveis
+const LIBERAR_TUDO = false;
 const CHAVE_PROGRESSO = "memoriaTI:concluidos";
 
 function carregarProgresso() {
@@ -74,7 +70,6 @@ function salvarProgresso() {
   try {
     localStorage.setItem(CHAVE_PROGRESSO, JSON.stringify([...concluidos]));
   } catch (erro) {
-    // sem localStorage, o progresso vale só até recarregar a página
   }
 }
 
@@ -82,7 +77,6 @@ function extremoLiberado() {
   return LIBERAR_TUDO || ["facil", "medio", "dificil"].every((n) => concluidos.has(n));
 }
 
-// ===== Elementos da página =====
 const tabuleiro = document.getElementById("tabuleiro");
 const elTentativas = document.getElementById("tentativas");
 const elTempo = document.getElementById("tempo");
@@ -96,8 +90,7 @@ const elProxima = document.getElementById("proxima-dificuldade");
 const elJogarDeNovo = document.getElementById("jogar-de-novo");
 
 
-// ===== Estado do jogo =====
-const dadosDaCarta = new WeakMap(); // quem é cada carta fica só no JS, nunca no HTML
+const dadosDaCarta = new WeakMap();
 let nivelAtual = "facil";
 let primeira = null;
 let segunda = null;
@@ -107,12 +100,10 @@ let erros = 0;
 let paresAchados = 0;
 let segundos = 0;
 let timer = null;
-let limite = 0; // máximo de erros permitidos no nível atual
-let partida = 0; // muda a cada reinício, para ignorar ações pendentes da partida anterior
+let limite = 0;
+let partida = 0;
 
-// ===== Funções =====
 function embaralhar(lista) {
-  // Fisher-Yates: embaralha sem viés
   for (let i = lista.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
     [lista[i], lista[j]] = [lista[j], lista[i]];
@@ -183,13 +174,12 @@ function atualizarBotoes() {
   botoesNivel.forEach((botao) => {
     const nivel = botao.dataset.nivel;
     const trancado = nivel === "extremo" && !extremoLiberado();
-    botao.hidden = trancado; // o modo extremo só aparece depois de vencer os outros níveis
+    botao.hidden = trancado;
     botao.classList.toggle("concluido", concluidos.has(nivel));
   });
 }
 
 function esconderFace(carta) {
-  // espera a animação de desvirar terminar e então apaga o conteúdo da frente
   setTimeout(() => {
     if (!carta.classList.contains("virada")) carta.querySelector(".frente").innerHTML = "";
   }, 500);
@@ -206,7 +196,6 @@ function virar(carta) {
   if (bloqueado || carta.classList.contains("virada")) return;
   if (!timer) iniciarTempo();
 
-  // a frente só é preenchida na hora de virar
   const item = dadosDaCarta.get(carta);
   carta.querySelector(".frente").innerHTML =
     `<span class="icone" aria-hidden="true">${item.icone}</span><span class="rotulo">${item.nome}</span>`;
@@ -244,7 +233,7 @@ function verificarPar() {
     segunda = null;
     bloqueado = true;
     setTimeout(() => {
-      if (id !== partida) return; // o jogo foi reiniciado nesse meio tempo
+      if (id !== partida) return;
       erradas.forEach((c) => {
         c.classList.remove("virada");
         c.setAttribute("aria-label", "Carta virada para baixo");
@@ -298,7 +287,6 @@ function mostrarTela(tela, idBotao) {
   }, 600);
 }
 
-// ===== Eventos =====
 botoesNivel.forEach((botao) =>
   botao.addEventListener("click", () => iniciar(botao.dataset.nivel))
 );
