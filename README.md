@@ -1,3 +1,19 @@
+# Memory TI
+
+A memory card game about Information Technology, built with HTML, CSS and JavaScript.
+
+🎮 **Play it here:** 
+
+## Features
+- Three difficulty levels: IT Support, Programmer, Data Engineer
+- Attempts counter that gets stricter as difficulty rises
+- Hidden extreme mode, unlocked after completing all levels
+
+## Built with
+- HTML
+- CSS
+- JavaScript
+
 Educational Game Planning Sheet + Simplified GDD
 Game Name:
 IT Memory
