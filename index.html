@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -11,45 +11,51 @@
   <main class="app">
     <header class="topo">
       <h1>Memory TI</h1>
-      <p>Vire duas cartas por vez e encontre todos os pares.</p>
+      <p>Flip two cards at a time and find all the pairs.</p>
     </header>
 
-    <nav class="niveis" aria-label="Nível de dificuldade">
-      <button type="button" class="nivel" data-nivel="facil">Suporte de TI<small>Fácil · 8 peças</small></button>
-      <button type="button" class="nivel" data-nivel="medio">Programador<small>Médio · 16 peças</small></button>
-      <button type="button" class="nivel" data-nivel="dificil">Engenheiro de Dados<small>Difícil · 24 peças</small></button>
-      <button type="button" class="nivel" data-nivel="extremo">Arquiteto de Sistemas<small>Extremo · 48 peças</small></button>
+    <!-- Botões de nível: o JS escuta os cliques aqui e começa uma partida nova -->
+    <nav class="niveis" aria-label="Difficulty level">
+      <button type="button" class="nivel" data-nivel="facil">IT Support<small>Easy · 8 cards</small></button>
+      <button type="button" class="nivel" data-nivel="medio">Programmer<small>Medium · 16 cards</small></button>
+      <button type="button" class="nivel" data-nivel="dificil">Data Engineer<small>Hard · 24 cards</small></button>
+      <button type="button" class="nivel" data-nivel="extremo">Systems Architect<small>Extreme · 48 cards</small></button>
     </nav>
 
-    <section class="placar" aria-label="Placar">
-      <div>Tentativas restantes <strong id="tentativas">10</strong></div>
-      <div>Tempo <strong id="tempo">0:00</strong></div>
-      <div>Pares <strong id="pares">0/4</strong></div>
-      <button type="button" id="reiniciar" class="reiniciar">Reiniciar</button>
+    <!-- Placar: tentativas restantes, tempo, pares encontrados e botão de reiniciar -->
+    <section class="placar" aria-label="Scoreboard">
+      <div>Attempts left <strong id="tentativas">10</strong></div>
+      <div>Time <strong id="tempo">0:00</strong></div>
+      <div>Pairs <strong id="pares">0/4</strong></div>
+      <button type="button" id="reiniciar" class="reiniciar">Restart</button>
     </section>
 
-    <section id="tabuleiro" class="tabuleiro" aria-label="Tabuleiro"></section>
+    <!-- Tabuleiro: começa vazio, o JS cria as cartas aqui dentro -->
+    <section id="tabuleiro" class="tabuleiro" aria-label="Board"></section>
   </main>
 
+  <!-- Tela de vitória: aparece quando todos os pares são encontrados -->
   <div id="vitoria" class="vitoria" role="dialog" aria-modal="true" aria-labelledby="vitoria-titulo" hidden>
     <div class="vitoria-caixa">
-      <h2 id="vitoria-titulo">Você encontrou todos os pares!</h2>
+      <h2 id="vitoria-titulo">You found all the pairs!</h2>
       <p id="vitoria-texto"></p>
       <div class="vitoria-acoes">
-        <button type="button" id="proxima-dificuldade" class="reiniciar">Próxima dificuldade</button>
-        <button type="button" id="jogar-de-novo" class="reiniciar">Jogar de novo</button>
+        <button type="button" id="proxima-dificuldade" class="reiniciar">Next difficulty</button>
+        <button type="button" id="jogar-de-novo" class="reiniciar">Play again</button>
       </div>
     </div>
   </div>
 
+  <!-- Tela de derrota: aparece quando as tentativas acabam -->
   <div id="derrota" class="vitoria" role="dialog" aria-modal="true" aria-labelledby="derrota-titulo" hidden>
     <div class="vitoria-caixa">
-      <h2 id="derrota-titulo">Fim de jogo</h2>
+      <h2 id="derrota-titulo">Game over</h2>
       <p id="derrota-texto"></p>
-      <button type="button" id="tentar-de-novo" class="reiniciar">Tentar de novo</button>
+      <button type="button" id="tentar-de-novo" class="reiniciar">Try again</button>
     </div>
   </div>
 
+  <!-- Toda a lógica do jogo está no script.js -->
   <script src="script.js"></script>
 </body>
 </html>
