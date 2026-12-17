@@ -1,8 +1,8 @@
-# Memory TI
+# IT Memory
 
 A memory card game about Information Technology, built with HTML, CSS and JavaScript.
 
-🎮 **Play it here:** 
+🎮 **Play it here:** https://srcreed.github.io/IT-Memory/
 
 ## Features
 - Three difficulty levels: IT Support, Programmer, Data Engineer
